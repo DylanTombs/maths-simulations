@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mathsims"
+version = "0.1.0"
+description = "Animated simulations of chaos, fractals, waves and emergent systems, written from scratch in NumPy."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Dylan Tombs" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "matplotlib>=3.7", "imageio-ffmpeg>=0.4.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+mathsims = "mathsims.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mathsims"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["mathsims"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E741"]
